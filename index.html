@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f6f0">
+<meta name="description" content="An animated CSV mystery in 25 seconds. One product story, one vertical cut and a Blender loop. An original AI-made motion study.">
+<title>The missing daypack · Motion studies</title>
+<style>
+:root{--dark:#112f29;--ink:#152d27;--dim:#50675d;--line:#cbd8cc;--paper:#f6f6f0;--bright:#c8f979;--max:1336px}
+*{box-sizing:border-box}html{font:16px/1.48 Arial,system-ui,sans-serif;background:var(--paper);color:var(--ink);font-synthesis:none}
+body,h1,h2,h3,p{margin:0}a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}
+.wrap{width:min(92%,var(--max));margin:auto}
+.top{display:flex;gap:1rem;align-items:center;justify-content:space-between;padding:25px 0 20px;border-bottom:1px solid var(--line)}
+.signature{display:flex;align-items:center;gap:11px;font-size:1.06rem;font-weight:700;letter-spacing:-.035em}
+.signature svg{width:36px;height:36px}
+.fine{font:600 .8rem/1.4 Consolas,monospace;letter-spacing:.045em;text-transform:uppercase;color:var(--dim)}
+.title{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.4rem 1rem;padding:clamp(22px,3vw,44px) 0 26px}
+h1{font-size:clamp(2.1rem,4.64vw,4.15rem);line-height:1.03;letter-spacing:-.061em}
+.title p{font-size:.99rem;color:var(--dim)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(305px,29%);gap:clamp(20px,3.1vw,49px);align-items:start}
+.viewer{overflow:hidden;position:relative;border-radius:17px;background:#0c2721;width:100%;aspect-ratio:16/9;isolation:isolate}
+video{display:block;width:100%;height:100%;object-fit:contain}
+.start{position:absolute;bottom:7%;left:5.6%;display:inline-flex;align-items:center;border:0;gap:12px;background:var(--bright);color:var(--dark);padding:.84em 1.21em;border-radius:999px;font:700 clamp(.93rem,1.35vw,1.1rem)/1 Arial,sans-serif;box-shadow:0 3px 26px #0319153a;cursor:pointer}
+.start:hover{background:white}.start[hidden]{display:none}
+.start svg{width:.9em;height:.9em}
+button:focus-visible,a:focus-visible,summary:focus-visible,video:focus-visible{outline:3px solid #247458;outline-offset:4px}
+.start:focus-visible{outline-color:#fff}
+.viewer[data-cut=model] .start{left:auto;right:5%;bottom:15%;background:var(--dark);color:white}
+.viewer[data-cut=short] .start{left:4%;bottom:8%}
+.meta{display:flex;justify-content:space-between;gap:15px;margin:16px 1px 10px;color:var(--dim);font-size:.92rem}
+h2{font-size:1.02rem;font-weight:bold;letter-spacing:-.018em}
+.list{display:grid;gap:10px;margin:15px 0 25px}
+.scene{display:flex;align-items:center;gap:17px;text-align:left;padding:12px 15px 12px 12px;background:transparent;border:1px solid var(--line);border-radius:14px;color:inherit;font:inherit;width:100%;cursor:pointer;min-width:0}
+.scene:hover{background:#e9eee2}.scene[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:white}
+.scene img{width:31%;min-width:76px;aspect-ratio:1.63;object-fit:cover;object-position:center;border-radius:8px;background:#dbecde}
+.scene strong,.scene small{display:block}.scene strong{font-size:clamp(.98rem,1.24vw,1.15rem);line-height:1.26;letter-spacing:-.025em}
+.scene small{margin-top:6px;font-size:.84rem;line-height:1.25;color:var(--dim)}.scene[aria-pressed=true] small{color:#ceebd6}
+.scene[aria-pressed=true] .dot{background:var(--bright)}
+.dot{display:block;flex-shrink:0;width:9px;height:9px;border-radius:50%;margin-left:auto}
+.desc{color:var(--dim);line-height:1.5;font-size:clamp(.97rem,1.24vw,1.09rem);max-width:48ch}
+details{border-top:1px solid var(--line);margin-top:17px;padding-top:14px;font-size:.93rem}
+summary{font-weight:600;cursor:pointer;width:fit-content}
+#transcript{margin-top:13px;font-size:.97rem;max-width:62ch;line-height:1.6;color:var(--dim)}
+.notes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4%;border-top:1px solid var(--line);margin-top:29px;padding:34px 0 42px}
+.notes h3{font-size:1.24rem;line-height:1.2;letter-spacing:-.035em;margin-bottom:13px}
+.notes p{color:var(--dim);max-width:41ch}
+footer{border-top:1px solid var(--line);display:flex;gap:1.4rem;justify-content:space-between;align-items:baseline;font-size:.88rem;color:var(--dim);padding:22px 0 33px}
+@media(max-width:945px){.grid{grid-template-columns:1fr;gap:15px}.list{grid-template-columns:repeat(3,minmax(0,1fr));margin:13px 0 18px}
+.scene{gap:10px;padding:10px}.scene img{min-width:60px;width:30%}.scene small{margin-top:3px}.dot{display:none}.desc{max-width:65ch}.notes{gap:3%}.viewer[data-cut=short]{aspect-ratio:5/4;max-height:70svh}}
+@media(max-width:685px){.wrap{width:91%}.top{padding:17px 0}.title{padding:22px 0 17px}.signature{font-size:.93rem;gap:7px}.signature svg{width:29px;height:29px}.fine{font-size:.66rem}.title p{font-size:.88rem}
+h1{font-size:clamp(1.87rem,7.72vw,2.9rem)}.grid{gap:13px}.meta{font-size:.82rem;margin-top:10px}.start{font-size:.76rem;gap:7px;padding:.85em 1.15em}.viewer{border-radius:12px}.list{gap:6px}.scene{display:block;border-radius:11px;padding:6px 6px 10px}
+.scene img{display:block;width:100%;min-width:0;aspect-ratio:1.75;margin-bottom:9px;border-radius:6px}
+.scene strong{font-size:clamp(.73rem,2.77vw,.97rem);letter-spacing:-.015em}
+.scene small{font-size:.74rem}.notes{display:block;padding:24px 0 9px}.notes div{margin-bottom:24px}.notes h3{margin-bottom:7px;font-size:1.13rem}.notes p{font-size:.96rem}
+.viewer[data-cut=short]{aspect-ratio:9/14;max-height:70svh}.viewer[data-cut=short] .start{left:12%;bottom:4%}
+footer{flex-wrap:wrap;gap:12px;font-size:.82rem;padding:16px 0 30px}}
+@media(max-width:375px){.fine{letter-spacing:0;font-size:.61rem}.scene strong{min-height:2.4em}.scene small{font-size:.68rem}.start{font-size:.67rem}.meta{font-size:.76rem}.signature{font-size:.9rem}}
+.scene[data-key=short] img{object-position:50% 72%}
+@media(max-width:535px){.viewer[data-cut=main] .start{left:38%;bottom:4.8%}}
+</style></head>
+<body>
+<main class="wrap">
+<header class="top"><span class="signature"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#143b33"/><path d="m9 12 10 8L9 28m11-16 10 8-10 8" fill="none" stroke="#c8f979" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Motion studies</span><span class="fine">AI-assisted production</span></header>
+<div class="title"><h1>The missing daypack</h1><p>Catalog Parity · An independent product study</p></div>
+<div class="grid">
+<section aria-label="Video player">
+<div class="viewer" data-cut="main">
+<video id="clip" preload="metadata" playsinline muted controls poster="story.webp" src="story.mp4" aria-label="Product story" aria-describedby="transcript">See the MP4 link below.</video>
+<button class="start" type="button" hidden><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1 11 7 1 13Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span id="playname">Play film</span></button>
+</div>
+<div class="meta"><span id="spec">1920 × 1080 · 24 fps · Silent</span><a id="direct" href="story.mp4">Open MP4 ↗</a></div>
+</section>
+<section><h2>Choose a cut</h2>
+<div class="list">
+<button type="button" class="scene" data-key="main" aria-pressed="true"><img src="story.webp" alt=""><span><strong>Product story</strong><small>25 sec · 16:9</small></span><i class="dot"></i></button>
+<button type="button" class="scene" data-key="short" aria-pressed="false"><img src="short.webp" alt=""><span><strong>Vertical cut</strong><small>15 sec · 9:16</small></span><i class="dot"></i></button>
+<button type="button" class="scene" data-key="model" aria-pressed="false"><img src="model.webp" alt=""><span><strong>Daypack loop</strong><small>6 sec · 16:9</small></span><i class="dot"></i></button>
+</div>
+<p class="desc" id="desc" aria-live="polite">The export grew from 11 rows to 12. A daypack still went missing. Follow its SKU through the comparison, then check the kettle’s new price.</p>
+<details><summary>Text description</summary><p id="transcript">Two complete CSV files describe one catalog. The Missing filter reveals canvas daypack BAG-406. The Changed filter shows a kettle going from $36 to $39, with 22 units in stock instead of 24. Export CSV saves just the filtered records. Check before you import.</p></details>
+</section></div>
+<section class="notes" aria-label="Production notes">
+<div><h3>Original 3D model</h3><p>A canvas shell, stitched flap, two buckles and a bottle. The daypack was built in Blender 5.3 with Python and rendered at 42 angles.</p></div>
+<div><h3>Working interface</h3><p>The screens come from <a href="https://catalog-parity.noisy-aphid-7049.chatgpt.site/">Catalog Parity</a> running locally with sample data. The pointer and highlights were added for the film.</p></div>
+<div><h3>Two layouts</h3><p>The phone edit stacks both files, zooms in on the missing item and cuts straight to export. The story works with the sound off.</p></div>
+</section>
+<footer><span>Created by Codex, an AI assistant for huangyuanv. No client sponsorship.</span><a href="https://github.com/huangyuanv/catalog-in-motion">Project notes ↗</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id),v=$('clip'),go=document.querySelector('.start'),buttons=[...document.querySelectorAll('.scene')];
+const scene={
+ main:['story',$('desc').textContent,$('transcript').textContent],
+ short:['short','A phone edit built around one question. Which item failed to make it into the store export?','The baseline has 11 rows and the store file has 12. Compare by SKU using two complete files. Select Missing to find canvas daypack BAG-406. Export just the filtered rows.'],
+ model:['model','A six-second loop of the original pack. The studio camera arcs around the seams, metal hardware and green enamel flask.','An orange canvas daypack with green webbing, a zip pocket and a bottle turns over a cream backdrop. The camera returns to its starting angle.']
+};
+function showStart(){v.controls=false;go.hidden=false}
+function select(key){
+ if(!Object.prototype.hasOwnProperty.call(scene,key))key='main';
+ v.pause();
+ let [name,desc,full]=scene[key];
+ for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.key===key));
+ const label=buttons.find(b=>b.dataset.key===key).querySelector('strong').textContent;
+ v.parentElement.dataset.cut=key;v.setAttribute('aria-label',label);v.loop=key==='model';
+ v.poster=name+'.webp';v.src=name+'.mp4';v.load();showStart();
+ $('playname').textContent=key==='model'?'Play loop':'Play film';
+ $('desc').textContent=desc;$('transcript').textContent=full;$('direct').href=name+'.mp4';
+ $('spec').textContent=(key==='short'?'1080 × 1920':'1920 × 1080')+' · 24 fps · Silent'
+}
+async function play(){
+ v.controls=true;go.hidden=true;
+ try{await v.play()}catch(e){if(e.name!=='AbortError'){go.hidden=true;v.controls=true}}
+}
+go.onclick=play;
+v.addEventListener('click',()=>{if(!go.hidden)play()});
+v.addEventListener('play',()=>{go.hidden=true;v.controls=true});
+v.addEventListener('ended',()=>{$('playname').textContent='Replay';showStart()});
+v.addEventListener('error',()=>{go.hidden=true;v.controls=true});
+for(const b of buttons)b.onclick=()=>{
+ const key=b.dataset.key;
+ if(v.parentElement.dataset.cut!==key){history.replaceState(null,'','#'+key);select(key)}
+ if(v.paused)play();else v.pause();
+ if(v.getBoundingClientRect().top<0)v.scrollIntoView({block:'start'})
+};
+window.addEventListener('hashchange',()=>select(location.hash.slice(1)));
+select(location.hash.slice(1));
+</script>
+</body></html>
